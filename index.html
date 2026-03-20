@@ -67,6 +67,7 @@ button {
 
     <button class="btn-main" onclick="newQuote()">New Quote</button>
     <button class="btn-copy" onclick="copyQuote()">Copy</button>
+    <button onclick="shareWhatsApp()">WhatsApp</button>
 </div>
 
 <script>
@@ -100,7 +101,12 @@ function copyQuote(){
     navigator.clipboard.writeText(text);
     alert("Copied!");
 }
-
+function shareWhatsApp(){
+    const text = document.getElementById("quote").textContent;
+    const url = window.location.href;
+    const link = "https://wa.me/?text=" + encodeURIComponent(text + " - " + url);
+    window.open(link, "_blank");
+                                                             }
 </script>
 
 </body>
